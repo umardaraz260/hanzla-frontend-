@@ -1,0 +1,265 @@
+<!-- Modern Header with Gradient -->
+<div class="header-gradient">
+  <nav class="navbar navbar-expand-lg navbar-dark px-4">
+    <div class="container-fluid">
+      <a class="navbar-brand fw-bold fs-3" (click)="navigateTo('analysis-dashboard')">
+        <i class="bi bi-trophy-fill me-2"></i>Athlete Edge
+      </a>
+      <div class="d-flex align-items-center">
+        <button class="btn btn-outline-light me-3" (click)="navigateTo('analysis-dashboard')">
+          <i class="bi bi-arrow-left me-2"></i>Back to Dashboard
+        </button>
+        <div class="user-avatar">
+          <i class="bi bi-person-circle fs-2 text-white"></i>
+        </div>
+      </div>
+    </div>
+  </nav>
+</div>
+
+<!-- Main Content with Modern Layout -->
+<div class="settings-container">
+  <div class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-lg-10">
+        
+        <!-- Page Header -->
+        <div class="page-header mb-5">
+          <div class="row align-items-center">
+            <div class="col-md-8">
+              <h1 class="display-5 fw-bold text-dark mb-2">Settings</h1>
+              <p class="lead text-muted">Manage your account preferences and profile information</p>
+            </div>
+            <div class="col-md-4 text-end">
+              <div class="settings-icon">
+                <i class="bi bi-gear-fill fs-1 text-primary"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <!-- Profile Settings Card -->
+          <div class="col-lg-8">
+            <div class="modern-card profile-card">
+              <div class="card-header-modern">
+                <div class="d-flex align-items-center">
+                  <div class="icon-wrapper bg-primary">
+                    <i class="bi bi-person-fill text-white"></i>
+                  </div>
+                  <div class="ms-3">
+                    <h4 class="mb-1 fw-bold">Profile Information</h4>
+                    <p class="text-muted mb-0">Update your personal details and contact information</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card-body-modern">
+                <!-- Loading State -->
+                <div *ngIf="loading" class="loading-state">
+                  <div class="d-flex align-items-center justify-content-center py-5">
+                    <div class="spinner-border text-primary me-3" role="status"></div>
+                    <span class="text-muted">Loading your profile...</span>
+                  </div>
+                </div>
+
+                <!-- Profile Form -->
+                <form *ngIf="!loading" (ngSubmit)="saveChanges()" class="profile-form">
+                  <div class="row g-4">
+                    <div class="col-md-6">
+                      <div class="form-floating">
+                        <input 
+                          type="text" 
+                          class="form-control modern-input" 
+                          id="displayName"
+                          [(ngModel)]="displayName"
+                          name="displayName"
+                          placeholder="Enter your display name">
+                        <label for="displayName">
+                          <i class="bi bi-person me-2"></i>Display Name
+                        </label>
+                      </div>
+                    </div>
+                    
+                    <div class="col-md-6">
+                      <div class="form-floating">
+                        <input 
+                          type="email" 
+                          class="form-control modern-input" 
+                          id="email"
+                          [(ngModel)]="email"
+                          name="email"
+                          placeholder="Enter your email">
+                        <label for="email">
+                          <i class="bi bi-envelope me-2"></i>Email Address
+                        </label>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Messages -->
+                  <div *ngIf="error" class="alert alert-danger modern-alert mt-4">
+                    <i class="bi bi-exclamation-triangle-fill me-2"></i>{{ error }}
+                  </div>
+                  
+                  <div *ngIf="success" class="alert alert-success modern-alert mt-4">
+                    <i class="bi bi-check-circle-fill me-2"></i>{{ success }}
+                  </div>
+
+                  <!-- Save Button -->
+                  <div class="d-flex justify-content-end mt-4">
+                    <button type="submit" class="btn btn-primary btn-lg modern-btn" [disabled]="loading">
+                      <span *ngIf="loading" class="spinner-border spinner-border-sm me-2"></span>
+                      <i class="bi bi-check-lg me-2" *ngIf="!loading"></i>
+                      Save Changes
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Actions Sidebar -->
+          <div class="col-lg-4">
+            <div class="modern-card">
+              <div class="card-header-modern">
+                <h5 class="fw-bold mb-0">
+                  <i class="bi bi-lightning-fill text-warning me-2"></i>Quick Actions
+                </h5>
+              </div>
+              <div class="card-body-modern">
+                <div class="quick-actions">
+                  <button class="quick-action-btn" (click)="navigateTo('analysis-dashboard')">
+                    <i class="bi bi-speedometer2"></i>
+                    <span>Dashboard</span>
+                  </button>
+                  <button class="quick-action-btn" (click)="navigateTo('ball-detection')">
+                    <i class="bi bi-camera-video"></i>
+                    <span>Ball Detection</span>
+                  </button>
+                  <button class="quick-action-btn" (click)="navigateTo('upload-video')">
+                    <i class="bi bi-cloud-upload"></i>
+                    <span>Upload Video</span>
+                  </button>
+                  <button class="quick-action-btn logout-btn" (click)="navigateTo('login')">
+                    <i class="bi bi-box-arrow-right"></i>
+                    <span>Logout</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- User Stats Card -->
+            <div class="modern-card mt-4">
+              <div class="card-header-modern">
+                <h5 class="fw-bold mb-0">
+                  <i class="bi bi-graph-up text-success me-2"></i>Your Activity
+                </h5>
+              </div>
+              <div class="card-body-modern">
+                <div class="stats-grid">
+                  <div class="stat-item">
+                    <div class="stat-number">24</div>
+                    <div class="stat-label">Sessions</div>
+                  </div>
+                  <div class="stat-item">
+                    <div class="stat-number">156</div>
+                    <div class="stat-label">Videos</div>
+                  </div>
+                  <div class="stat-item">
+                    <div class="stat-number">89%</div>
+                    <div class="stat-label">Accuracy</div>
+                  </div>
+                  <div class="stat-item">
+                    <div class="stat-number">12</div>
+                    <div class="stat-label">Goals</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Notifications Section -->
+        <div class="row mt-5">
+          <div class="col-12">
+            <div class="modern-card">
+              <div class="card-header-modern">
+                <div class="d-flex align-items-center">
+                  <div class="icon-wrapper bg-info">
+                    <i class="bi bi-bell-fill text-white"></i>
+                  </div>
+                  <div class="ms-3">
+                    <h4 class="mb-1 fw-bold">Notification Preferences</h4>
+                    <p class="text-muted mb-0">Choose how you want to receive updates and alerts</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card-body-modern">
+                <div class="row g-4">
+                  <div class="col-md-6">
+                    <div class="notification-item">
+                      <div class="d-flex align-items-center justify-content-between">
+                        <div class="d-flex align-items-center">
+                          <div class="notification-icon bg-primary">
+                            <i class="bi bi-envelope-fill text-white"></i>
+                          </div>
+                          <div class="ms-3">
+                            <h6 class="mb-1 fw-semibold">Email Notifications</h6>
+                            <p class="text-muted small mb-0">Receive updates via email</p>
+                          </div>
+                        </div>
+                        <div class="form-check form-switch">
+                          <input class="form-check-input modern-switch" type="checkbox" id="emailNotify" checked>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <div class="notification-item">
+                      <div class="d-flex align-items-center justify-content-between">
+                        <div class="d-flex align-items-center">
+                          <div class="notification-icon bg-success">
+                            <i class="bi bi-phone-fill text-white"></i>
+                          </div>
+                          <div class="ms-3">
+                            <h6 class="mb-1 fw-semibold">Push Notifications</h6>
+                            <p class="text-muted small mb-0">Get instant alerts on your device</p>
+                          </div>
+                        </div>
+                        <div class="form-check form-switch">
+                          <input class="form-check-input modern-switch" type="checkbox" id="pushNotify">
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer class="modern-footer">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-md-6">
+        <p class="mb-0 text-muted">&copy; 2024 Athlete Edge. All rights reserved.</p>
+      </div>
+      <div class="col-md-6 text-end">
+        <div class="social-links">
+          <a href="#" class="social-link"><i class="bi bi-twitter"></i></a>
+          <a href="#" class="social-link"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="social-link"><i class="bi bi-instagram"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>

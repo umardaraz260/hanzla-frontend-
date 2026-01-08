@@ -1,0 +1,24 @@
+<div class="container py-5">
+  <div class="text-center">
+    <h2 class="text-primary fw-bold">Athlete Performance Report</h2>
+    <p class="lead">{{ athleteName }}</p>
+  </div>
+
+  <div class="row mt-4">
+    <div class="col-md-6 mb-4">
+      <div class="card shadow p-3">
+        <h5>Attendance</h5>
+        <p class="fs-4 text-success">{{ attendence }}</p>
+      </div>
+    </div>
+
+    <div class="col-md-6 mb-4">
+      <div class="card shadow p-3">
+        <h5>Performance Metrics</h5>
+        <p>Posture Score: <strong>{{ postureScore }}%</strong></p>
+        <p>Form Quality: <strong>{{ formQuality }}%</strong></p>
+        <p>Wrist Angle: <strong>{{ wristAngle }}°</strong></p>
+      </div>
+    </div>
+  </div>
+</div>

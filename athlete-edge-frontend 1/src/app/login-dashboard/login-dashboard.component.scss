@@ -1,0 +1,109 @@
+/* 🔹 Navbar Styling */
+.navbar-dark {
+  background: white !important;
+}
+
+.navbar-toggler {
+  background-color: #0d6efd;
+}
+
+.navbar-nav .nav-link {
+  margin-right: 1rem;
+  font-weight: 500;
+}
+
+.nav-item a {
+  color: black;
+}
+
+.nav-item .active {
+  color: #0d6efd !important;
+}
+
+/* 🔹 Buttons */
+.btn-purple {
+  background-color: #9b59b6;
+  color: white;
+  border: none;
+}
+
+.btn-purple:hover {
+  background-color: #884ea0;
+  color: white;
+}
+
+
+.btn-create-athlete {
+  background-color: #3B82F6; 
+  color: white;
+  font-weight: 500;
+  padding: 12px 32px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+
+  &:hover {
+    background-color: #2563EB;
+    transform: translateY(-2px);
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+}
+.btn-attendance {
+  background-color: #10B981; // greenish-teal
+  color: white;
+  font-weight: 500;
+  padding: 12px 32px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+
+  &:hover {
+    background-color: #0e9e6e;
+    transform: translateY(-2px);
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+/* 🔹 Cards */
+.card {
+  border-radius: 12px;
+}
+
+.card-title {
+  font-weight: bold;
+}
+
+/* 🔹 Footer */
+footer a {
+  text-decoration: none;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+
+/* 🔹 Badges */
+.badge {
+  border-radius: 20px;
+}
+
+.primary {
+  background-color: rgba(13, 96, 249, 0.51) !important;
+}
+
+.success {
+  background-color: rgba(25, 135, 84, 0.61) !important;
+}
+
+/* 🔹 Progress Bar */
+.progress-bar {
+  transition: width 0.6s ease;
+}

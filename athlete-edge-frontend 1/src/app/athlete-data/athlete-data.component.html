@@ -1,0 +1,56 @@
+<div class="container">
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="logo">Athlete Edge</div>
+    <div class="nav-links">
+      <button class="btn" (click)="navigate('analysis-dashboard')">Dashboard</button>
+      <button class="btn" (click)="navigate('settings')">Settings</button>
+      <button class="btn" (click)="navigate('login')">Logout</button>
+    </div>
+  </nav>
+
+  <!-- Header -->
+  <div class="header d-flex justify-content-between align-items-center mt-4">
+    <h2>Team Overview</h2>
+    <button class="btn btn-light" (click)="navigate('create-athlete')">+ Create Athlete</button>
+  </div>
+
+  <!-- Stats Cards -->
+  <div class="stats-cards d-flex gap-4 mt-4">
+    <div class="card p-3 shadow-sm">
+      <h5>Total Athletes</h5>
+      <p class="value fw-bold">{{ totalAthletes }}</p>
+    </div>
+    <div class="card p-3 shadow-sm">
+      <h5>Average Attendance</h5>
+      <p class="value fw-bold">{{ averageAttendance }}%</p>
+    </div>
+  </div>
+
+  <!-- Athletes Table -->
+  <div class="athletes-table mt-5">
+    <h4>Athletes</h4>
+    <table class="table table-bordered table-striped mt-3">
+      <thead class="table-light">
+        <tr>
+          <th>Name</th>
+          <th>Attendance</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let athlete of athletes">
+          <td class="text-primary" style="cursor: pointer;" (click)="goToDashboard(athlete.id)">
+            {{ athlete.name }}
+          </td>
+          <td>{{ athlete.attendance_percentage }}%</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Pagination Buttons -->
+    <div class="buttons d-flex justify-content-center mt-3 gap-2">
+      <button class="btn btn-outline-secondary" (click)="previous()">Previous</button>
+      <button class="btn btn-outline-primary" (click)="next()">Next</button>
+    </div>
+  </div>
+</div>

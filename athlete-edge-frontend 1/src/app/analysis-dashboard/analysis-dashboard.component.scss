@@ -1,0 +1,284 @@
+.card {
+    border-radius: 12px;
+    border: 1px solid #e0e0e0;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+  }
+  
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+
+  .clickable-card {
+    cursor: pointer !important;
+    user-select: none;
+    position: relative;
+    z-index: 1;
+  }
+
+  .clickable-card:hover {
+    transform: translateY(-5px) !important;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2) !important;
+  }
+
+  .clickable-card:active {
+    transform: translateY(-2px) !important;
+    transition: all 0.1s ease !important;
+  }
+
+  .clickable-card * {
+    pointer-events: none;
+  }
+  
+  .placeholder-box {
+    height: 120px;
+    background-color: #f5f6f8;
+    border-radius: 6px;
+  }
+  
+  .bg-light-blue {
+    background-color: #eef4ff;
+  }
+  
+  .navbar-dark{
+    background-color: #2563EB !important;
+  }
+
+  .nav-link {
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+  }
+
+  .ball-detection-btn {
+    background: linear-gradient(45deg, #ff6b35, #f7931e) !important;
+    border-radius: 20px !important;
+    padding: 8px 16px !important;
+    margin: 0 5px !important;
+    font-weight: 600 !important;
+    box-shadow: 0 2px 8px rgba(255, 107, 53, 0.3) !important;
+  }
+
+  .ball-detection-btn:hover {
+    background: linear-gradient(45deg, #e55a2b, #e8841a) !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 4px 12px rgba(255, 107, 53, 0.4) !important;
+  }
+
+  .chatbot-nav-btn {
+    background: linear-gradient(45deg, #667eea, #764ba2) !important;
+    border-radius: 20px !important;
+    padding: 8px 16px !important;
+    margin: 0 5px !important;
+    font-weight: 600 !important;
+    box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3) !important;
+  }
+
+  .chatbot-nav-btn:hover {
+    background: linear-gradient(45deg, #5a67d8, #6b46c1) !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4) !important;
+  }
+
+  .chatbot-nav-btn i {
+    color: #fff !important;
+    animation: robotBlink 3s infinite;
+  }
+
+  @keyframes robotBlink {
+    0%, 90%, 100% { opacity: 1; }
+    95% { opacity: 0.3; }
+  }
+
+  .chatbot-card {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .chatbot-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    animation: shimmer 3s linear infinite;
+  }
+
+  @keyframes shimmer {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+
+  .chatbot-card .card-body {
+    position: relative;
+    z-index: 2;
+  }
+
+  .chatbot-feature-icon {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+    animation: robotPulse 2s ease-in-out infinite;
+  }
+
+  @keyframes robotPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+  }
+
+  .ball-detection-btn i {
+    color: #fff !important;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+  }
+
+  .navbar-brand {
+    cursor: pointer;
+  }
+
+  .btn {
+    transition: all 0.2s ease;
+  }
+
+  .btn:hover {
+    transform: translateY(-1px);
+  }
+
+  // Floating Chatbot Button
+  .chatbot-float {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 70px;
+    height: 70px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+    transition: all 0.3s ease;
+    z-index: 1000;
+    animation: chatbotFloat 3s ease-in-out infinite;
+  }
+
+  .chatbot-float:hover {
+    transform: scale(1.1) translateY(-5px);
+    box-shadow: 0 15px 35px rgba(102, 126, 234, 0.6);
+  }
+
+  .chatbot-float:active {
+    transform: scale(0.95);
+    transition: all 0.1s ease;
+  }
+
+  .chatbot-icon {
+    color: white;
+    font-size: 1.8rem;
+    z-index: 2;
+    position: relative;
+  }
+
+  .chatbot-pulse {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    opacity: 0.7;
+    animation: chatbotPulse 2s ease-in-out infinite;
+  }
+
+  @keyframes chatbotFloat {
+    0%, 100% { 
+      transform: translateY(0px); 
+    }
+    50% { 
+      transform: translateY(-10px); 
+    }
+  }
+
+  @keyframes chatbotPulse {
+    0% {
+      transform: scale(1);
+      opacity: 0.7;
+    }
+    50% {
+      transform: scale(1.2);
+      opacity: 0.3;
+    }
+    100% {
+      transform: scale(1.4);
+      opacity: 0;
+    }
+  }
+
+  // Responsive Design for Chatbot Button
+  @media (max-width: 768px) {
+    .chatbot-float {
+      width: 60px;
+      height: 60px;
+      bottom: 20px;
+      right: 20px;
+    }
+
+    .chatbot-icon {
+      font-size: 1.5rem;
+    }
+  }
+
+  // Chatbot Tooltip
+  .chatbot-float::before {
+    content: 'Ask AI Assistant';
+    position: absolute;
+    bottom: 80px;
+    right: 0;
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.3s ease;
+    pointer-events: none;
+  }
+
+  .chatbot-float:hover::before {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .chatbot-float::after {
+    content: '';
+    position: absolute;
+    bottom: 70px;
+    right: 25px;
+    width: 0;
+    height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 5px solid rgba(0, 0, 0, 0.8);
+    opacity: 0;
+    transition: all 0.3s ease;
+    pointer-events: none;
+  }
+
+  .chatbot-float:hover::after {
+    opacity: 1;
+  }

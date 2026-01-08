@@ -1,0 +1,115 @@
+<!-- Header Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow">
+  <div class="container-fluid">
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-start" id="navbarNav" style="padding-left: 145px;">
+      <ul class="navbar-nav">
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" (click)="navigateTo('login-dashboard')">Dashboard</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" (click)="navigateTo('upload-video')">Training</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" (click)="navigateTo('analysis-dashboard')">Analytics</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" (click)="navigateTo('profile')">Profile</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-danger" (click)="navigateTo('login')">Logout</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Main Content -->
+<div class="container-fluid p-4 bg-light min-vh-100">
+
+  <!-- Top Welcome Card -->
+  <div class="card bg-primary text-white mb-4 shadow-sm rounded-3">
+    <div class="card-body">
+      <h3> {{ athleteName || 'Athlete' }}!</h3>
+      <p>Ready to achieve your peak performance today?</p>
+    </div>
+  </div>
+
+  <!-- Buttons Row -->
+  <div class="row g-3 mb-4">
+    <div class="col-md-4">
+      <button class="btn btn-primary w-100 py-3 rounded-3" (click)="navigateTo('upload-video')">Start New Session</button>
+    </div>
+    <div class="col-md-4">
+      <button class="btn btn-primary w-100 py-3 rounded-3" (click)="navigateTo('view-report')">View Reports</button>
+    </div>
+    <div class="col-md-4">
+      <button class="btn btn-purple w-100 py-3 rounded-3" (click)="navigateTo('attendence')">Attendence</button>
+    </div>
+  </div>
+
+  <!-- Cards Row -->
+  <div class="row g-3 mb-4">
+    <div class="col-md-4">
+      <div class="card shadow-sm rounded-3 h-100">
+        <div class="card-body">
+          <h5 class="card-title">Training Progress</h5>
+          <div class="progress my-3" style="height: 14px;">
+            <div class="progress-bar bg-primary" style="width: 75%;"></div>
+          </div>
+          <p>75% completed this week</p>
+        </div>
+      </div>
+    </div>
+
+  <div class="col-md-4">
+    <div class="card shadow-sm rounded-3 h-100">
+      <div class="card-body">
+        <h5 class="card-title">Performance Metrics</h5>
+        <p>Posture Score <span class="float-end fw-bold">{{ postureScore !== null ? postureScore + '%' : 'N/A%' }}</span></p>
+        <p>Form Quality <span class="float-end fw-bold">{{ formQuality !== null ? formQuality + '%' : 'N/A%' }}</span></p>
+        <p>Wrist Angle <span class="float-end fw-bold">{{ wristAngle !== null ? wristAngle + '°' : 'N/A°' }}</span></p>
+      </div>
+    </div>
+</div>
+
+
+  <div class="col-md-4">
+    <div class="card shadow-sm rounded-3 h-100">
+      <div class="card-body">
+        <h5 class="card-title">Attendance Record</h5>
+        <div class="text-center my-4">
+          <h1 class="display-4 text-success fw-bold">{{ attendence }}</h1>
+          <p class="mb-0">Total Present Sessions</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Access -->
+  <div class="card shadow-sm rounded-3">
+    <div class="card-body text-center">
+      <h5 class="card-title mb-4" style="text-align: left;">Quick Access</h5>
+      <div class="row">
+        <div class="col-6 col-md-3 mb-3">Workout Library</div>
+        <div class="col-6 col-md-3 mb-3">Nutrition Plan</div>
+        <div class="col-6 col-md-3 mb-3">Progress Tracker</div>
+        <div class="col-6 col-md-3 mb-3">Schedule</div>
+      </div>
+    </div>
+  </div>
+
+
+<!-- Footer -->
+<footer class="bg-dark text-light text-center py-3">
+  <div class="container d-flex flex-column flex-md-row justify-content-between">
+    <div>© 2024 Athlete Edge. All rights reserved.</div>
+    <div class="mt-2 mt-md-0">
+      <a (click)="navigateTo('login-dashboard')" class="text-light mx-2">Contact Us</a>
+      <a (click)="navigateTo('login-dashboard')" class="text-light mx-2">Privacy Policy</a>
+      <a (click)="navigateTo('login-dashboard')" class="text-light mx-2">Terms of Use</a>
+    </div>
+  </div>
+</footer>

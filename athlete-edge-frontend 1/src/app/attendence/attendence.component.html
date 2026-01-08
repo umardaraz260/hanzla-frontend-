@@ -1,0 +1,28 @@
+<div class="container mt-5">
+  <div class="card shadow-sm p-4 rounded-3">
+    <h4 class="text-primary mb-4">Record Attendance</h4>
+
+    <form>
+
+      <div class="mb-3">
+        <label for="date" class="form-label">Date</label>
+        <input type="date" id="date" [(ngModel)]="date" name="date" class="form-control" />
+      </div>
+
+      <div class="mb-3">
+        <label for="attendance" class="form-label">Attendance</label>
+        <select id="attendance" [(ngModel)]="attendance" name="attendance" class="form-select">
+          <option value="">-- Select --</option>
+          <option value="present">Present</option>
+          <option value="absent">Absent</option>
+        </select>
+      </div>
+
+      <button type="button" class="btn btn-primary w-100 py-2 mt-3" (click)="submitAttendance()">
+        Submit
+      </button>
+    </form>
+
+    <div *ngIf="message" class="alert alert-success mt-3">{{ message }}</div>
+  </div>
+</div>

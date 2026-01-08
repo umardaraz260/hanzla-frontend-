@@ -1,0 +1,92 @@
+.left-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+  }
+  
+  .left-section img {
+    max-height: 100vh;
+    // width: 100%;
+    object-fit: cover;
+  }
+  
+  .right-section {
+    position: relative;
+    padding-top: 14rem;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  
+  .right-section .buttons {
+    display: block;
+    // background-color: #715fa4;
+    // border: none;
+    // justify-content: center;
+    gap: 1rem;
+  }
+  .right-section .btn {
+    // width: 200px;
+    background-color: #321D57;
+    border: none;
+   
+  }
+  
+  .right-section p {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    margin-bottom: 1rem;
+  }
+  
+  /* For smaller screens (Mobile and Tablet) */
+  @media (min-width: 768px) {
+    .left-section {
+      justify-content: center; /* Align image to the top for better viewing */
+      padding: 1rem;
+    }
+  
+    .left-section img {
+      max-height: 100vh; /* Reduce image size on smaller screens */
+    }
+  
+    .right-section {
+        padding-top: 14rem; /* Less top padding for small screens */
+    }
+  
+    // .right-section .buttons {
+    //   flex-direction: row; /* Stack buttons vertically on smaller screens */
+    //   gap: 1.5rem;
+    // }
+  
+    .right-section p {
+      font-size: 11px; /* Smaller font size for copyright text on small screens */
+    }
+  }
+  
+  /* For very small screens (Mobile Portrait) */
+  @media (max-width: 576px) {
+    .left-section img {
+      max-height: 100vh; /* Further reduce the image size */
+    }
+    .right-section .btn {
+        width: 163px;
+        background-color: #321D57;
+        border: none;
+       
+      }
+      .right-section p {
+        font-size: 11px; /* Smaller font size for copyright text on small screens */
+      }
+      .text-write{
+        top: 310px; 
+      }
+    .right-section {
+        padding-top: 1rem; /* Less top padding for small screens */
+    }
+    // .right-section .buttons {
+    //   gap: 1rem; /* Adjust spacing between buttons */
+    // }
+  }
+  

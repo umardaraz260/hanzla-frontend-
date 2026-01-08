@@ -1,0 +1,136 @@
+.upload-area {
+  transition: all 0.3s ease;
+  cursor: pointer;
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.upload-area:hover {
+  background-color: #f8f9fa;
+  border-color: #0d6efd !important;
+}
+
+.upload-area.dragover {
+  background-color: #e3f2fd;
+  border-color: #2196f3 !important;
+}
+
+.card {
+  border: none;
+  box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+}
+
+.card-header {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.125);
+}
+
+.btn-group .btn-check:checked + .btn {
+  background-color: #0d6efd;
+  border-color: #0d6efd;
+  color: white;
+}
+
+.progress {
+  height: 8px;
+}
+
+.table th {
+  border-top: none;
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+.badge {
+  font-size: 0.75rem;
+}
+
+.spinner-border-sm {
+  width: 1rem;
+  height: 1rem;
+}
+
+.img-fluid {
+  transition: transform 0.2s ease;
+}
+
+.img-fluid:hover {
+  transform: scale(1.05);
+  cursor: pointer;
+}
+
+.alert {
+  border: none;
+  border-radius: 0.5rem;
+}
+
+.alert-info {
+  background-color: #e7f3ff;
+  color: #0c5460;
+}
+
+.alert-success {
+  background-color: #d1e7dd;
+  color: #0a3622;
+}
+
+.alert-danger {
+  background-color: #f8d7da;
+  color: #58151c;
+}
+
+.navbar-brand {
+  font-size: 1.5rem;
+}
+
+.navbar-dark {
+  background-color: #2563EB !important;
+}
+
+.ball-detection-btn {
+  background: linear-gradient(45deg, #ff6b35, #f7931e) !important;
+  border-radius: 20px !important;
+  padding: 8px 16px !important;
+  margin: 0 5px !important;
+  font-weight: 600 !important;
+  box-shadow: 0 2px 8px rgba(255, 107, 53, 0.3) !important;
+}
+
+.ball-detection-btn:hover {
+  background: linear-gradient(45deg, #e55a2b, #e8841a) !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 4px 12px rgba(255, 107, 53, 0.4) !important;
+}
+
+.ball-detection-btn i {
+  color: #fff !important;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+.btn-lg {
+  padding: 0.75rem 1.5rem;
+  font-size: 1.1rem;
+}
+
+@media (max-width: 768px) {
+  .upload-area {
+    min-height: 150px;
+  }
+  
+  .card-body {
+    padding: 1rem;
+  }
+  
+  .btn-lg {
+    padding: 0.5rem 1rem;
+    font-size: 1rem;
+  }
+}

@@ -1,0 +1,42 @@
+/* Card Hover Animation */
+.card {
+    transition: transform 0.3s;
+    border-radius: 12px; /* 👈 smooth slight curve */
+  }
+  
+  .card:hover {
+    transform: translateY(-5px);
+  }
+  .btn-light{
+    background-color: #3B82F6 !important;
+    border: 1px solid #3B82F6;
+    color:white;
+    padding: 10px 30px 10px 30px;
+    font-size: 14px;
+  }
+  .icon{
+    background-color: #3B82F6 !important;
+    border: 1px solid #3B82F6;
+    border-radius: 20px;
+    color:white;
+    padding: 7px 9px 7px 9px;
+    font-size: 1.5rem !important;
+  }
+  .card-title{
+    font-weight: bold;
+  }
+  /* Optional: Smooth scroll behavior */
+  html {
+    scroll-behavior: smooth;
+  }
+  .bg-dark{
+    background-color: #182E6E !important;
+  }
+  .main-div{
+    background-color: #1E3B91 !important;
+  }
+  .card-body{
+    background-color:#3550A0 !important;
+    color: white;
+  }
+  

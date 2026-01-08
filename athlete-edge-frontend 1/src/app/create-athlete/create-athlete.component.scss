@@ -1,0 +1,79 @@
+/* Overall page styling */
+.container {
+  padding-top: 2rem;
+}
+
+/* Heading style */
+h2 {
+  color: white;
+  font-weight: bold;
+  margin-bottom: 2rem;
+}
+
+/* Card Styling */
+.card {
+  transition: transform 0.3s;
+  border-radius: 12px;
+  background-color: #1E3B91;
+  color: white;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+
+  &:hover {
+    transform: translateY(-5px);
+  }
+}
+
+/* Card body override */
+.card-body {
+  background-color: #3550A0 !important;
+  color: white;
+  padding: 2rem;
+}
+
+/* Labels */
+.form-label {
+  font-weight: 600;
+}
+
+/* Form inputs */
+.form-control,
+.form-select {
+  background-color: white;
+  color: #000;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  padding: 10px;
+  font-size: 14px;
+
+  &:focus {
+    outline: none;
+    border-color: #3B82F6;
+    box-shadow: 0 0 0 0.2rem rgba(59, 130, 246, 0.25);
+  }
+}
+
+/* Submit Button */
+.btn-light {
+  background-color: #3B82F6 !important;
+  border: 1px solid #3B82F6;
+  color: white;
+  padding: 10px 30px;
+  font-size: 14px;
+  border-radius: 6px;
+  transition: background-color 0.3s ease;
+
+  &:hover {
+    background-color: #2563eb !important;
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 576px) {
+  .card {
+    padding: 1rem;
+  }
+
+  .btn-light {
+    width: 100%;
+  }
+}

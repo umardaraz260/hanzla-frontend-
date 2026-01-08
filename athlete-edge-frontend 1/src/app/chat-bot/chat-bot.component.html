@@ -1,0 +1,117 @@
+<!-- Modern Chatbot Interface -->
+<div class="chatbot-container">
+  <!-- Header -->
+  <div class="chatbot-header">
+    <div class="header-content">
+      <div class="logo-section">
+        <div class="chatbot-logo">
+          <i class="bi bi-robot"></i>
+        </div>
+        <div class="title-section">
+          <h2>Athlete Edge Assistant</h2>
+          <p>AI-powered sports analytics helper</p>
+        </div>
+      </div>
+      <button class="close-btn" (click)="navigateTo('analysis-dashboard')">
+        <i class="bi bi-x-lg"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Chat Messages Area -->
+  <div class="chat-messages" #chatMessages>
+    <div class="welcome-message" *ngIf="messages.length === 0">
+      <div class="welcome-icon">
+        <i class="bi bi-chat-dots"></i>
+      </div>
+      <h3>Welcome to Athlete Edge Assistant!</h3>
+      <p>I can help you with:</p>
+      <div class="help-topics">
+        <div class="topic-item" (click)="quickMessage('How to analyze ball detection results?')">
+          <i class="bi bi-bullseye"></i>
+          <span>Ball Detection Analysis</span>
+        </div>
+        <div class="topic-item" (click)="quickMessage('Show me performance metrics')">
+          <i class="bi bi-graph-up"></i>
+          <span>Performance Metrics</span>
+        </div>
+        <div class="topic-item" (click)="quickMessage('How to upload training videos?')">
+          <i class="bi bi-cloud-upload"></i>
+          <span>Video Upload Guide</span>
+        </div>
+        <div class="topic-item" (click)="quickMessage('Explain athlete dashboard features')">
+          <i class="bi bi-speedometer2"></i>
+          <span>Dashboard Features</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chat Messages -->
+    <div *ngFor="let msg of messages; let i = index" 
+         [ngClass]="'message ' + msg.role" 
+         [@fadeIn]>
+      <div class="message-content">
+        <div class="message-avatar" *ngIf="msg.role === 'assistant'">
+          <i class="bi bi-robot"></i>
+        </div>
+        <div class="message-bubble">
+          <p>{{ msg.content }}</p>
+          <span class="message-time">{{ getCurrentTime() }}</span>
+        </div>
+        <div class="message-avatar user-avatar" *ngIf="msg.role === 'user'">
+          <i class="bi bi-person-fill"></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- Typing Indicator -->
+    <div class="typing-indicator" *ngIf="isTyping">
+      <div class="message-avatar">
+        <i class="bi bi-robot"></i>
+      </div>
+      <div class="typing-bubble">
+        <div class="typing-dots">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Chat Input -->
+  <div class="chat-input-container">
+    <div class="input-wrapper">
+      <input
+        type="text"
+        class="chat-input"
+        placeholder="Ask me anything about Athlete Edge..."
+        [(ngModel)]="userInput"
+        (keyup.enter)="sendMessage()"
+        [disabled]="isTyping"
+      />
+      <button 
+        class="send-btn" 
+        (click)="sendMessage()" 
+        [disabled]="!userInput.trim() || isTyping">
+        <i class="bi bi-send-fill"></i>
+      </button>
+    </div>
+    
+    <!-- Quick Actions -->
+    <div class="quick-actions">
+      <button class="quick-btn" (click)="quickMessage('Help')">
+        <i class="bi bi-question-circle"></i>
+        Help
+      </button>
+      <button class="quick-btn" (click)="quickMessage('Features')">
+        <i class="bi bi-list-stars"></i>
+        Features
+      </button>
+      <button class="quick-btn" (click)="clearChat()">
+        <i class="bi bi-trash"></i>
+        Clear
+      </button>
+    </div>
+  </div>
+</div>

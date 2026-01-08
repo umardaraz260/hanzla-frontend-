@@ -1,0 +1,86 @@
+.login-page {
+    background-color: #ffffff;
+  }
+  
+  .login-left {
+    background-color: #6c63ff; /* Same violet color */
+    text-align: center;
+  }
+  
+  .login-left h1 {
+    font-weight: bold;
+  }
+  
+  .login-left p {
+    font-size: 18px;
+  }
+  
+  .btn-primary {
+    background-color: #6c63ff;
+    border: none;
+  }
+  
+  .btn-primary:hover {
+    background-color: #6C63FF;
+  }
+  
+  .toggle-password {
+    position: absolute;
+    top: 50%;
+    right: 15px;
+    transform: translateY(-50%);
+    cursor: pointer;
+  }
+  .btn-primary{
+    background-color: #6C63FF;
+  }
+  
+  @media (max-width: 400px) {
+    .login-left h1 {
+      font-size: 20px; /* smaller heading on mobile */
+    }
+  
+    .login-left p {
+      font-size: 10px;
+    }
+  
+    h2 {
+      font-size: 24px; /* smaller Login Now */
+    }
+  
+    .form-control {
+      font-size: 14px;
+    }
+  
+    .btn-primary {
+      font-size: 16px;
+    }
+    .remember-forgot {
+        flex-direction: column;
+        align-items: center;
+      }
+    
+      .remember-forgot > div {
+        margin-bottom: 10px;
+      }
+    
+      .create-register {
+        flex-direction: column;
+      }
+    
+      .create-register span,
+      .create-register a {
+        display: block;
+        width: 100%;
+        text-align: center;
+      }
+    
+      .create-register a {
+        margin-top: 5px;
+      }
+  
+    // .login-page .row {
+    //   flex-direction: column;
+    // }
+  }
+  

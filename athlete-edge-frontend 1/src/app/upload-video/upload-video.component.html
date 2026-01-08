@@ -1,0 +1,69 @@
+<!-- Header -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary px-4">
+  <a class="navbar-brand fw-bold" href="#">Athlete Edge</a>
+  <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+    aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+  <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+    <ul class="navbar-nav">
+      <li class="nav-item">
+        <a class="nav-link active" routerLink="/analysis-dashboard">Dashboard</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link text-white" routerLink="/settings">Settings</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link text-white" routerLink="/login">Logout</a>
+      </li>
+    </ul>
+  </div>
+</nav>
+
+<!-- Main Content -->
+<div class="container py-5">
+  <h3 class="fw-semibold mb-4 text-center text-md-start fs-4 fs-md-3">Upload Training Video</h3>
+
+  <div class="p-4 bg-light border rounded text-center mb-4 upload-area">
+    <div class="mb-3">
+      <img *ngIf="!selectedFile" src="assets/placeholder.svg" alt="Upload Icon" width="40" height="40" />
+    </div>
+
+    <!-- Show selected file info -->
+    <p class="mt-2 text-muted small" *ngIf="selectedFile">
+      Selected file: {{ selectedFile.name }} ({{ selectedFile.size / 1024 | number:'1.0-1' }} KB)
+    </p>
+
+    <p class="mb-1" *ngIf="!selectedFile">Drag and drop your video file here</p>
+    <p class="text-muted small mb-3" *ngIf="!selectedFile">or</p>
+
+    <input type="file" #fileInput hidden (change)="onFileSelected($event)" accept="video/*" />
+    <button class="btn btn-primary" (click)="fileInput.click()">Browse Files</button>
+
+    <!-- Error Message -->
+    <p *ngIf="errorMessage" class="text-danger small mt-3">{{ errorMessage }}</p>
+  </div>
+
+  <div class="card shadow-sm mb-4">
+    <div class="card-body">
+      <h6 class="fw-semibold mb-3">Video Requirements</h6>
+      <ul class="list-unstyled mb-0 small text-muted">
+        <li>Maximum file size: 500MB</li>
+        <li>Supported formats: MP4, MOV, AVI</li>
+        <li>Minimum resolution: 720p (1280x720)</li>
+        <li>Maximum duration: 10 minutes</li>
+        <li>Aspect ratio: 16:9 recommended</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="d-flex justify-content-center justify-content-md-end gap-2">
+    <button class="btn btn-outline-secondary">Cancel</button>
+    <button class="btn btn-primary" (click)="submit()">Submit</button>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer class="text-center text-muted py-3 small mt-5">
+  © 2024 Athlete Edge. All rights reserved.
+</footer>

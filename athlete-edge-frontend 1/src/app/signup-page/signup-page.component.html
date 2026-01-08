@@ -1,0 +1,240 @@
+<!-- Modern 3D Signup Page -->
+<div class="signup-container">
+  <!-- Animated Background -->
+  <div class="background-animation">
+    <div class="floating-shapes">
+      <div class="shape shape-1"></div>
+      <div class="shape shape-2"></div>
+      <div class="shape shape-3"></div>
+      <div class="shape shape-4"></div>
+      <div class="shape shape-5"></div>
+      <div class="shape shape-6"></div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="signup-wrapper">
+    <div class="container-fluid h-100">
+      <div class="row h-100 align-items-center">
+        
+        <!-- Left Side - 3D Illustration -->
+        <div class="col-lg-6 d-none d-lg-flex justify-content-center align-items-center">
+          <div class="illustration-container">
+            <div class="signup-illustration-3d">
+              <div class="welcome-card">
+                <div class="card-glow"></div>
+                <div class="welcome-content">
+                  <div class="welcome-icon">
+                    <i class="bi bi-trophy-fill"></i>
+                  </div>
+                  <h2 class="welcome-title">Join Athlete Edge</h2>
+                  <p class="welcome-subtitle">Unlock your athletic potential with AI-powered performance analytics</p>
+                  
+                  <div class="features-list">
+                    <div class="feature-item">
+                      <div class="feature-icon">🎯</div>
+                      <span>AI Ball Detection</span>
+                    </div>
+                    <div class="feature-item">
+                      <div class="feature-icon">📊</div>
+                      <span>Performance Analytics</span>
+                    </div>
+                    <div class="feature-item">
+                      <div class="feature-icon">⚡</div>
+                      <span>Real-time Feedback</span>
+                    </div>
+                    <div class="feature-item">
+                      <div class="feature-icon">🏆</div>
+                      <span>Progress Tracking</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Floating Elements -->
+              <div class="floating-elements">
+                <div class="element element-1">📈</div>
+                <div class="element element-2">🎾</div>
+                <div class="element element-3">⚽</div>
+                <div class="element element-4">🏀</div>
+                <div class="element element-5">🏐</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Side - Signup Form -->
+        <div class="col-lg-6 d-flex justify-content-center align-items-center">
+          <div class="signup-card-3d">
+            <div class="card-inner">
+              <div class="card-front">
+                <div class="card-header-3d">
+                  <div class="logo-container">
+                    <div class="logo-3d">
+                      <i class="bi bi-person-plus-fill"></i>
+                    </div>
+                    <h2 class="brand-title">Create Account</h2>
+                    <p class="brand-subtitle">Start your athletic journey today</p>
+                  </div>
+                </div>
+
+                <div class="card-body-3d">
+                  <form (ngSubmit)="onSubmit()" class="signup-form-3d">
+                    <!-- Username Input -->
+                    <div class="input-group-3d">
+                      <div class="input-wrapper">
+                        <input 
+                          type="text" 
+                          class="form-input-3d" 
+                          id="username"
+                          [(ngModel)]="username"
+                          name="username"
+                          required
+                          placeholder=" ">
+                        <label for="username" class="form-label-3d">
+                          <i class="bi bi-person-fill"></i>
+                          Username
+                        </label>
+                        <div class="input-border"></div>
+                      </div>
+                    </div>
+
+                    <!-- Email Input -->
+                    <div class="input-group-3d">
+                      <div class="input-wrapper">
+                        <input 
+                          type="email" 
+                          class="form-input-3d" 
+                          id="email"
+                          [(ngModel)]="email"
+                          name="email"
+                          required
+                          placeholder=" ">
+                        <label for="email" class="form-label-3d">
+                          <i class="bi bi-envelope-fill"></i>
+                          Email Address
+                        </label>
+                        <div class="input-border"></div>
+                      </div>
+                    </div>
+
+                    <!-- Password Input -->
+                    <div class="input-group-3d">
+                      <div class="input-wrapper">
+                        <input 
+                          [type]="showPassword ? 'text' : 'password'" 
+                          class="form-input-3d" 
+                          id="password"
+                          [(ngModel)]="password"
+                          name="password"
+                          required
+                          placeholder=" ">
+                        <label for="password" class="form-label-3d">
+                          <i class="bi bi-lock-fill"></i>
+                          Password
+                        </label>
+                        <button 
+                          type="button" 
+                          class="password-toggle-3d"
+                          (click)="toggleField('password')">
+                          <i [class]="showPassword ? 'bi bi-eye-slash-fill' : 'bi bi-eye-fill'"></i>
+                        </button>
+                        <div class="input-border"></div>
+                      </div>
+                    </div>
+
+                    <!-- Confirm Password Input -->
+                    <div class="input-group-3d">
+                      <div class="input-wrapper">
+                        <input 
+                          [type]="showConfirmPassword ? 'text' : 'password'" 
+                          class="form-input-3d" 
+                          id="confirmPassword"
+                          [(ngModel)]="confirmPassword"
+                          name="confirmPassword"
+                          required
+                          placeholder=" ">
+                        <label for="confirmPassword" class="form-label-3d">
+                          <i class="bi bi-shield-lock-fill"></i>
+                          Confirm Password
+                        </label>
+                        <button 
+                          type="button" 
+                          class="password-toggle-3d"
+                          (click)="toggleField('confirm')">
+                          <i [class]="showConfirmPassword ? 'bi bi-eye-slash-fill' : 'bi bi-eye-fill'"></i>
+                        </button>
+                        <div class="input-border"></div>
+                      </div>
+                    </div>
+
+                    <!-- Terms and Conditions -->
+                    <div class="terms-section">
+                      <div class="form-check">
+                        <input class="form-check-input checkbox-3d" type="checkbox" id="terms" required>
+                        <label class="form-check-label" for="terms">
+                          I agree to the <a href="#" class="terms-link">Terms of Service</a> and <a href="#" class="terms-link">Privacy Policy</a>
+                        </label>
+                      </div>
+                    </div>
+
+                    <!-- Error Message -->
+                    <div *ngIf="errorMessage" class="error-message-3d">
+                      <i class="bi bi-exclamation-triangle-fill"></i>
+                      {{ errorMessage }}
+                    </div>
+
+                    <!-- Success Message -->
+                    <div *ngIf="successMessage" class="success-message-3d">
+                      <i class="bi bi-check-circle-fill"></i>
+                      {{ successMessage }}
+                    </div>
+
+                    <!-- Signup Button -->
+                    <button type="submit" class="signup-btn-3d" [disabled]="!username || !email || !password || !confirmPassword">
+                      <span class="btn-text">Create Account</span>
+                      <span class="btn-icon">
+                        <i class="bi bi-arrow-right"></i>
+                      </span>
+                      <div class="btn-ripple"></div>
+                    </button>
+
+                    <!-- Social Signup -->
+                    <div class="social-signup">
+                      <div class="divider">
+                        <span>or sign up with</span>
+                      </div>
+                      <div class="social-buttons">
+                        <button type="button" class="social-btn google-btn">
+                          <i class="bi bi-google"></i>
+                        </button>
+                        <button type="button" class="social-btn facebook-btn">
+                          <i class="bi bi-facebook"></i>
+                        </button>
+                        <button type="button" class="social-btn twitter-btn">
+                          <i class="bi bi-twitter"></i>
+                        </button>
+                      </div>
+                    </div>
+
+                    <!-- Login Link -->
+                    <div class="login-link">
+                      <p>Already have an account? 
+                        <a (click)="navigateTo('login')" class="login-btn-link">Sign in</a>
+                      </p>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Particles Effect -->
+  <div class="particles">
+    <div class="particle" *ngFor="let particle of [1,2,3,4,5,6,7,8,9,10,11,12]"></div>
+  </div>
+</div>

@@ -1,0 +1,10 @@
+.upload-area {
+    transition: background-color 0.3s;
+    &:hover {
+      background-color: #e9f3ff;
+      cursor: pointer;
+    }
+  }
+  .navbar-dark{
+    background-color: #2563EB !important;
+  }  

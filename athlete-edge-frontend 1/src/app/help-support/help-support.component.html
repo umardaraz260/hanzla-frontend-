@@ -1,0 +1,122 @@
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow">
+    <div class="container">
+
+      <a class="navbar-brand fw-bold" (click)="navigateTo('help-support')">Athlete Edge</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link active" (click)="navigateTo('help-support')">Dashboard</a></li>
+          <li class="nav-item"><a class="nav-link text-white" (click)="navigateTo('settings')">Settings</a></li>
+          <li class="nav-item"><a class="nav-link text-white" (click)="navigateTo('login')">Logout</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  
+  <!-- Page Header -->
+  <section class="text-center bg-primary text-white py-5">
+    <h2 class="fw-bold">Help & Support Center</h2>
+    <p>How can we assist you today?</p>
+  </section>
+  
+  <!-- FAQ and Support Ticket Form -->
+  <div class="container py-5">
+    <div class="row">
+      <!-- FAQ Section -->
+      <div class="col-lg-7 mb-4">
+        <h5 class="mb-4 fw-semibold">Frequently Asked Questions</h5>
+        <div class="card mb-3 p-3">
+          <strong><a (click)="navigateTo('login')" class="text-decoration-none">How do I update my profile?</a></strong>
+          <p class="mb-0">Navigate to Settings > Profile and click the edit button to update your information.</p>
+        </div>
+        <div class="card mb-3 p-3">
+          <strong><a (click)="navigateTo('login')" class="text-decoration-none">How can I track my progress?</a></strong>
+          <p class="mb-0">Your progress metrics are available on the Dashboard under the 'Progress' tab.</p>
+        </div>
+        <div class="card mb-3 p-3">
+          <strong><a (click)="navigateTo('login')" class="text-decoration-none">Can I export my training data?</a></strong>
+          <p class="mb-0">Yes, use the export function in the Dashboard to download your data in CSV format.</p>
+        </div>
+      </div>
+  
+      <!-- Submit Ticket -->
+      <div class="col-lg-5">
+        <h5 class="mb-4 fw-semibold">Submit a Support Ticket</h5>
+        <form>
+          <div class="mb-3">
+            <label>Subject</label>
+            <input type="text" class="form-control" />
+          </div>
+          <div class="mb-3">
+            <label>Category</label>
+            <input type="text" class="form-control" />
+          </div>
+          <div class="mb-3">
+            <label>Description</label>
+            <textarea class="form-control" rows="4"></textarea>
+          </div>
+          <button class="btn btn-primary w-100">Submit Ticket</button>
+        </form>
+      </div>
+    </div>
+  </div>
+  
+  <!-- User Guides Section -->
+  <div class="bg-light py-5">
+    <div class="container">
+      <h5 class="mb-4 fw-semibold">User Guides</h5>
+      <div class="row g-3">
+        <div class="col-md-4">
+          <div class="card p-3">
+            <strong>Getting Started Guide</strong>
+            <p>Learn the basics of Athlete Edge and set up your account properly.</p>
+            <a (click)="navigateTo('login')" class="text-primary fw-semibold">Download PDF</a>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card p-3">
+            <strong>Training Programs</strong>
+            <p>Detailed guide on creating and following training programs.</p>
+            <a (click)="navigateTo('login')" class="text-primary fw-semibold">View Guide</a>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card p-3">
+            <strong>Performance Analytics</strong>
+            <p>Understanding your performance metrics and analytics dashboard.</p>
+            <a (click)="navigateTo('login')" class="text-primary fw-semibold">Read More</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Footer -->
+  <footer class="bg-primary text-white py-4">
+    <div class="container">
+      <div class="row text-center text-md-start">
+        <div class="col-md-4 mb-3">
+          <h6>Contact Us</h6>
+          <p class="mb-0">support&#64;athleteedge.com</p>
+          <p>1-800-ATHLETE</p>
+        </div>
+        <div class="col-md-4 mb-3">
+          <h6>Hours</h6>
+          <p class="mb-0">Monday - Friday: 9AM - 6PM EST</p>
+          <p>Weekend: 10AM - 4PM EST</p>
+        </div>
+        <div class="col-md-4 mb-3">
+          <h6>Quick Links</h6>
+          <ul class="list-unstyled">
+            <li><a (click)="navigateTo('login')" class="text-white text-decoration-none">Privacy Policy</a></li>
+            <li><a (click)="navigateTo('login')" class="text-white text-decoration-none">Terms of Service</a></li>
+            <li><a (click)="navigateTo('login')" class="text-white text-decoration-none">Community Guidelines</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+  

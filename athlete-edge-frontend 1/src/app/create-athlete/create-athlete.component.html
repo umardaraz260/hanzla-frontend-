@@ -1,0 +1,55 @@
+<div class="container py-5">
+  <h2 class="text-center mb-4 fw-bold text-white">Create Athlete</h2>
+
+  <div class="card shadow-sm mx-auto" style="max-width: 600px;">
+    <div class="card-body">
+
+      <form (ngSubmit)="submit()">
+        <!-- First Name -->
+        <div class="mb-3">
+          <label class="form-label">First Name</label>
+          <input type="text" class="form-control" [(ngModel)]="firstName" name="firstName" required />
+        </div>
+
+        <!-- Last Name -->
+        <div class="mb-3">
+          <label class="form-label">Last Name</label>
+          <input type="text" class="form-control" [(ngModel)]="lastName" name="lastName" required />
+        </div>
+
+        <!-- Date of Birth -->
+        <div class="mb-3">
+          <label class="form-label">Date of Birth</label>
+          <input type="date" class="form-control" [(ngModel)]="dob" name="dob" required />
+        </div>
+
+        <!-- Gender -->
+        <div class="mb-3">
+          <label class="form-label">Gender</label>
+          <select class="form-select" [(ngModel)]="gender" name="gender" required>
+            <option value="" disabled selected>Select gender</option>
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+
+        <!-- Role -->
+        <div class="mb-4">
+          <label class="form-label">Role</label>
+          <input type="text" class="form-control" [(ngModel)]="role" name="role" required />
+        </div>
+
+        <!-- Response Messages -->
+        <div *ngIf="message" class="alert alert-success text-center">{{ message }}</div>
+        <div *ngIf="error" class="alert alert-danger text-center">{{ error }}</div>
+
+        <!-- Submit Button -->
+        <div class="text-center">
+          <button class="btn btn-light" type="submit">Submit</button>
+        </div>
+      </form>
+
+    </div>
+  </div>
+</div>
